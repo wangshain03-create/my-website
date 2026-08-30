@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OGL Campaign Studio turns product evidence into North American campaign copy and an exportable landing page.">
+  <title>OGL Campaign Studio</title>
+  <link rel="stylesheet" href="./styles.css?v=9">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail" aria-label="Campaign workflow">
+      <div class="rail-brand">
+        <a class="ogl-mark" href="#workspace" aria-label="OGL Campaign Studio home">OGL</a>
+        <span>Campaign AI</span>
+      </div>
+
+      <nav class="stage-nav" aria-label="Workflow stages">
+        <button class="stage-link is-active" type="button" data-stage="1" aria-current="step">
+          <span class="stage-number" aria-hidden="true">✦</span>
+          <span><strong>提炼卖点</strong><small>Evidence to en-US copy</small></span>
+        </button>
+        <button class="stage-link" type="button" data-stage="2">
+          <span class="stage-number" aria-hidden="true">▣</span>
+          <span><strong>生成专题页</strong><small>Brief to landing page</small></span>
+        </button>
+      </nav>
+
+      <div class="rail-foot">
+        <div class="connection" id="connectionStatus" aria-live="polite">
+          <span class="status-dot"></span>
+          <span>正在检查 AI 连接</span>
+        </div>
+        <p>所有声明都应有来源。未验证的信息不会自动出现在消费者页面。</p>
+      </div>
+    </aside>
+
+    <main id="workspace" class="workspace">
+      <header class="workspace-header">
+        <div>
+          <p class="kicker">CAMPAIGN AGENT</p>
+          <h1>OGL Studio</h1>
+        </div>
+        <div class="header-actions">
+          <button class="button button-quiet" id="resetButton" type="button">恢复示例</button>
+          <button class="button button-dark" id="downloadBriefButton" type="button">下载 Brief</button>
+        </div>
+      </header>
+
+      <section class="stage is-active" id="stage1" aria-labelledby="stage1Title">
+        <div class="input-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="step-label">OGL CAMPAIGN AGENT</p>
+              <h2 id="stage1Title">把产品信息，变成 Campaign</h2>
+              <p class="panel-lede">从商品链接、产品图片或现有文案中，生成北美本土化卖点与专题页。</p>
+            </div>
+          </div>
+
+          <form id="productForm">
+            <div class="source-heading">
+              <span>输入产品资料</span>
+              <span class="source-choice">文字 · 链接 · 图片 · 视频</span>
+            </div>
+
+            <div class="source-composer">
+              <input id="productUrl" name="productUrl" type="hidden">
+              <label class="field prompt-field">
+                <span>产品文案或商品链接</span>
+                <textarea id="evidence" name="evidence" rows="8" placeholder="输入产品设计、材质、结构与使用场景，或直接粘贴商品链接…">Mock-neck top with built-in removable pads.
+Stitch-free inner finish creates a flatter interior.
+ECO-SKINKISS lining is described by supplied product material as soft and flexible.
+A wider, more flexible underbust band is designed to reduce pressure.
+Available in relaxed-fit short-sleeve and slim-fit three-quarter-sleeve silhouettes.</textarea>
+              </label>
+
+              <fieldset class="asset-field">
+                <legend>参考附件</legend>
+                <div class="asset-row" id="assetRow">
+                  <label class="asset-upload">
+                    <input id="assetUpload" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" multiple>
+                    <span aria-hidden="true">+</span>
+                    <strong>添加附件</strong>
+                  </label>
+                </div>
+                <small>最多 4 个附件；图片不超过 5 MB，视频不超过 25 MB。视频将提取画面用于分析。</small>
+              </fieldset>
+              <p class="source-note">商品链接会在生成时直接读取，页面内容不会回填到输入框。</p>
+            </div>
+
+            <details class="advanced-fields">
+              <summary>补充产品与投放信息（可选）</summary>
+              <div class="advanced-grid">
+                <label class="field">
+                  <span>产品名称</span>
+                  <input id="productName" name="productName" value="The Ease Bra Top">
+                </label>
+                <label class="field">
+                  <span>品类</span>
+                  <input id="category" name="category" value="Built-in bra mock-neck top">
+                </label>
+                <label class="field field-wide">
+                  <span>目标受众</span>
+                  <textarea id="audience" name="audience" rows="3">North American women who want polished everyday layers without a separate bra.</textarea>
+                </label>
+                <label class="field">
+                  <span>流量来源</span>
+                  <select id="trafficSource" name="trafficSource">
+                    <option selected>Paid social</option>
+                    <option>Search</option>
+                    <option>Email</option>
+                    <option>Influencer</option>
+                    <option>Organic social</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>主要行动</span>
+                  <input id="primaryAction" name="primaryAction" value="View the collection">
+                </label>
+                <label class="field">
+                  <span>价格 / 优惠（可空）</span>
+                  <input id="offer" name="offer" placeholder="仅填写已确认的条款">
+                </label>
+                <label class="field">
+                  <span>购买链接（可空）</span>
+                  <input id="purchaseUrl" name="purchaseUrl" type="url" placeholder="https://">
+                </label>
+              </div>
+            </details>
+
+            <div class="composer-footer">
+              <div class="agent-modes" aria-label="当前生成设置">
+                <span>✦ Agent 模式</span>
+                <span>en-US</span>
+                <span>OGL Voice</span>
+              </div>
+              <button class="button button-primary" id="analyzeButton" type="submit">
+                <span>生成北美卖点</span>
+                <span aria-hidden="true">↑</span>
+              </button>
+            </div>
+            <p class="form-message" id="formMessage" role="status"></p>
+          </form>
+        </div>
+
+        <div class="brief-panel">
+          <div class="panel-heading brief-heading">
+            <div>
+              <p class="step-label">AGENT OUTPUT</p>
+              <h2>Campaign Brief</h2>
+            </div>
+            <span class="review-state"><span></span> 待审核</span>
+          </div>
+
+          <div class="strategy-block">
+            <label class="editable-label" for="centralPromise">Central promise</label>
+            <textarea class="display-edit" id="centralPromise" rows="2">Wear it out. Forget it's on.</textarea>
+            <label class="editable-label" for="positioning">Positioning</label>
+            <textarea class="body-edit" id="positioning" rows="2">A polished mock-neck top with built-in removable pads and a barely-there feel.</textarea>
+          </div>
+
+          <div class="brief-section">
+            <div class="section-bar">
+              <h3>Ranked selling points</h3>
+              <span id="sellingPointCount">3 points</span>
+            </div>
+            <div id="sellingPoints" class="selling-points"></div>
+          </div>
+
+          <div class="brief-section claim-section">
+            <div class="section-bar">
+              <h3>Claim guardrails</h3>
+              <button class="icon-button" id="toggleClaimsButton" type="button" aria-expanded="true" title="展开或收起声明限制">−</button>
+            </div>
+            <div id="claimGuardrails"></div>
+          </div>
+
+          <div class="brief-footer">
+            <p>文案修改会同步到专题页。</p>
+            <button class="button button-primary" id="continueButton" type="button">生成专题页 <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" id="stage2" aria-labelledby="stage2Title" hidden>
+        <div class="builder-toolbar">
+          <div>
+            <p class="step-label">STEP 02</p>
+            <h2 id="stage2Title">专题页预览</h2>
+          </div>
+          <div class="builder-actions">
+            <div class="segmented" aria-label="Preview width">
+              <button class="is-active" type="button" data-device="desktop" aria-pressed="true" title="桌面预览">桌面</button>
+              <button type="button" data-device="mobile" aria-pressed="false" title="移动端预览">移动</button>
+            </div>
+            <button class="button button-quiet" id="backButton" type="button">返回文案</button>
+            <button class="button button-dark" id="exportHtmlButton" type="button">下载 HTML</button>
+          </div>
+        </div>
+
+        <div class="preview-workbench">
+          <aside class="page-settings" aria-label="Page settings">
+            <div class="settings-section template-section">
+              <div class="template-heading">
+                <h3>专题页模板</h3>
+                <span id="templateName">模板 1 · Editorial</span>
+              </div>
+              <div class="template-picker" id="templatePicker" role="radiogroup" aria-label="专题页模板">
+                <button class="template-option is-active" type="button" data-template="template1" role="radio" aria-checked="true">
+                  <span class="template-preview template-preview-editorial" aria-hidden="true">
+                    <span class="preview-copy"><i></i><b></b><b></b><em></em></span>
+                    <span class="preview-image"></span>
+                  </span>
+                  <span class="template-meta"><strong>模板 1</strong><small>Editorial story</small></span>
+                </button>
+                <button class="template-option" type="button" data-template="template2" role="radio" aria-checked="false">
+                  <span class="template-preview template-preview-workwear" aria-hidden="true">
+                    <span class="preview-hero"></span>
+                    <span class="preview-grid"><i></i><i></i><i></i><i></i></span>
+                  </span>
+                  <span class="template-meta"><strong>模板 2</strong><small>Workwear edit</small></span>
+                </button>
+                <button class="template-option" type="button" data-template="template3" role="radio" aria-checked="false">
+                  <span class="template-preview template-preview-garden" aria-hidden="true">
+                    <span class="preview-garden-hero"><i></i><b></b></span>
+                    <span class="preview-garden-story"><i></i><i></i><i></i><i></i></span>
+                  </span>
+                  <span class="template-meta"><strong>模板 3</strong><small>Garden campaign</small></span>
+                </button>
+                <button class="template-option" type="button" data-template="template4" role="radio" aria-checked="false">
+                  <span class="template-preview template-preview-jogger" aria-hidden="true">
+                    <span class="preview-jogger-photo"></span>
+                    <span class="preview-jogger-copy"><i></i><b></b><em></em></span>
+                  </span>
+                  <span class="template-meta"><strong>模板 4</strong><small>Motion campaign</small></span>
+                </button>
+                <button class="template-option" type="button" data-template="template5" role="radio" aria-checked="false">
+                  <span class="template-preview template-preview-allday" aria-hidden="true">
+                    <span class="preview-allday-proof"><i></i><b></b><em></em></span>
+                    <span class="preview-allday-photo"></span>
+                  </span>
+                  <span class="template-meta"><strong>模板 5</strong><small>Proof campaign</small></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="settings-section">
+              <h3>页面内容</h3>
+              <label class="field compact">
+                <span>Hero eyebrow</span>
+                <input id="heroEyebrow">
+              </label>
+              <label class="field compact">
+                <span>Hero headline</span>
+                <input id="heroHeadline">
+              </label>
+              <label class="field compact">
+                <span>Hero subhead</span>
+                <textarea id="heroSubhead" rows="4"></textarea>
+              </label>
+              <label class="field compact">
+                <span>CTA</span>
+                <input id="heroCta">
+              </label>
+            </div>
+
+            <div class="settings-section">
+              <h3>发布检查</h3>
+              <ul class="check-list" id="publishChecks"></ul>
+            </div>
+
+            <button class="button button-primary button-full" id="refreshPreviewButton" type="button">更新预览</button>
+          </aside>
+
+          <div class="preview-area">
+            <div class="preview-topline">
+              <span id="previewLabel">Desktop · 1440 px</span>
+              <span class="preview-url">oglmove.com / campaign-preview</span>
+            </div>
+            <div class="device-frame desktop" id="deviceFrame">
+              <iframe id="pagePreview" title="Generated OGL campaign page preview"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <template id="sellingPointTemplate">
+    <article class="selling-point">
+      <div class="point-rank"></div>
+      <div class="point-fields">
+        <div class="point-meta">
+          <span class="point-pillar"></span>
+          <span class="point-confidence"></span>
+        </div>
+        <input class="point-headline" aria-label="Selling point headline">
+        <textarea class="point-body" rows="2" aria-label="Selling point body"></textarea>
+        <p class="point-proof"></p>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="./app.js?v=10"></script>
+</body>
+</html>

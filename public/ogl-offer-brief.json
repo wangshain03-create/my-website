@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0",
+  "brand": "OGL",
+  "locale": "en-US",
+  "campaign": {
+    "name": "Ease, Built In",
+    "page_goal": "Introduce the Ease Bra Top and move qualified visitors into the collection.",
+    "traffic_source": "Paid social",
+    "awareness_stage": "Product aware",
+    "primary_action": "View the collection",
+    "audience": "North American women who want polished everyday layers without a separate bra."
+  },
+  "product": {
+    "name": "The Ease Bra Top",
+    "category": "Built-in bra mock-neck top",
+    "price": null,
+    "offer": null,
+    "purchase_url": null,
+    "facts": [
+      "Mock-neck top with built-in removable pads.",
+      "Stitch-free inner finish creates a flatter interior.",
+      "ECO-SKINKISS lining is described by the supplied product material as soft and flexible.",
+      "A wider, more flexible underbust band is designed to reduce pressure.",
+      "Available in relaxed-fit short-sleeve and slim-fit three-quarter-sleeve silhouettes."
+    ],
+    "assets": [
+      {
+        "path": "./assets/ease-relaxed.jpg",
+        "type": "image",
+        "subject": "Relaxed-fit Ease Bra Top product still",
+        "orientation": "square",
+        "crop_notes": "Keep the mock neck and hem visible."
+      },
+      {
+        "path": "./assets/ease-slim.jpg",
+        "type": "image",
+        "subject": "Slim-fit Ease Bra Top product still",
+        "orientation": "portrait",
+        "crop_notes": "Keep the neckline and three-quarter sleeve visible."
+      }
+    ]
+  },
+  "strategy": {
+    "audience_tension": "She wants one polished layer, but built-in support can feel bulky, rigid, or too casual.",
+    "desired_outcome": "A pulled-together top that feels easy enough to forget about through the day.",
+    "one_sentence_positioning": "A polished mock-neck top with built-in removable pads and a barely-there feel.",
+    "central_promise": "Wear it out. Forget it's on.",
+    "reason_to_believe": "A flatter inner finish, soft flexible lining, and a wider underbust band work together to reduce bulk and pressure.",
+    "primary_objection": "Built-in support may feel tight, bulky, or visibly different from a regular top."
+  },
+  "selling_points": [
+    {
+      "rank": 1,
+      "id": "smooth-within",
+      "pillar": "Sensory Comfort",
+      "headline": "Smooth from within",
+      "body": "A stitch-free inner finish keeps the inside flatter, so the layer next to you feels cleaner and less bulky.",
+      "proof_line": "Flatter inner construction with fewer raised seam lines.",
+      "source": "OGL Brand Identity Playbook and supplied product copy",
+      "confidence": "user-asserted"
+    },
+    {
+      "rank": 2,
+      "id": "second-skin-soft",
+      "pillar": "Sensory Comfort",
+      "headline": "Second-skin soft",
+      "body": "The soft, flexible ECO-SKINKISS lining follows your natural shape without asking you to hold still.",
+      "proof_line": "Supplied product material identifies a soft, flexible ECO-SKINKISS lining.",
+      "source": "OGL Brand Identity Playbook and supplied product copy",
+      "confidence": "user-asserted"
+    },
+    {
+      "rank": 3,
+      "id": "stays-with-you",
+      "pillar": "Real-Life Versatility",
+      "headline": "Stays with you, not against you",
+      "body": "A wider, more flexible underbust band is designed to stay in place with less concentrated pressure.",
+      "proof_line": "Wider flexible band construction supplied by OGL.",
+      "source": "OGL Brand Identity Playbook and supplied product copy",
+      "confidence": "user-asserted"
+    }
+  ],
+  "copy": {
+    "announcement_bar": null,
+    "hero": {
+      "eyebrow": "Ease, built in",
+      "headline": "The Ease Bra Top",
+      "subhead": "Polished enough to wear out. So comfortable, you forget it's on.",
+      "primary_cta": "Explore the details",
+      "secondary_cta": null
+    },
+    "hero_alternatives": [
+      "One polished layer. Nothing extra to think about.",
+      "Built-in ease for every part of your day."
+    ],
+    "section_intro": {
+      "headline": "Comfort that starts underneath",
+      "body": "The details you do not see are the ones that change how the whole top feels."
+    },
+    "benefit_sections": [
+      {
+        "id": "inner-finish",
+        "headline": "Less bulk. More ease.",
+        "body": "The flatter interior is designed to sit smoothly against the body, helping this built-in layer feel like part of the top rather than an add-on.",
+        "proof_points": [
+          "Stitch-free inner finish",
+          "Built-in removable pads",
+          "Flatter interior construction"
+        ]
+      },
+      {
+        "id": "two-fits",
+        "headline": "Your kind of polished",
+        "body": "Choose a relaxed mock-neck tee with room to move or a close, streamlined three-quarter-sleeve silhouette.",
+        "proof_points": [
+          "Relaxed-fit short sleeve",
+          "Slim-fit three-quarter sleeve"
+        ]
+      }
+    ],
+    "sensory_proof": {
+      "headline": "Soft where it matters",
+      "body": "Flexible lining and a wider underbust band are designed around the feel of a full day, not just the first five minutes.",
+      "proof_points": [
+        "Soft flexible lining",
+        "Wider underbust band",
+        "Removable pads"
+      ]
+    },
+    "versatility": {
+      "headline": "Made for the day between plans",
+      "body": "A clean mock neck moves easily from quiet mornings to workday layers and evenings out.",
+      "scenarios": [
+        "Workday layers",
+        "Errands and coffee runs",
+        "Home and away",
+        "Early-fall plans"
+      ]
+    },
+    "social_proof": [],
+    "offer": {
+      "headline": "Meet your easier first layer",
+      "body": "Two silhouettes. One less thing to think about.",
+      "cta": "View the collection"
+    },
+    "trust": [],
+    "faq": [],
+    "seo": {
+      "title": "The Ease Bra Top | OGL",
+      "description": "Discover OGL's Ease Bra Top, a polished mock-neck layer with built-in removable pads and comfort-led construction."
+    }
+  },
+  "visual_direction": {
+    "hero_asset": "./assets/ease-relaxed.jpg",
+    "hero_brief": "Quiet natural-light product still with the complete silhouette visible.",
+    "supporting_assets": [
+      "./assets/ease-slim.jpg"
+    ],
+    "required_shots": [
+      "On-body front and side fit photography",
+      "Close-up of inner finish and removable pads",
+      "Close-up of underbust band"
+    ]
+  },
+  "claim_guardrails": {
+    "verified_claims": [
+      "Mock-neck styling",
+      "Built-in removable pads",
+      "Relaxed and slim silhouettes"
+    ],
+    "restricted_claims": [
+      "Do not call the product sustainable or eco-friendly without substantiation.",
+      "Do not claim medical, posture, shaping, sweat-wicking, or quantified performance benefits.",
+      "Do not add discounts, review counts, shipping promises, or return terms without source data."
+    ],
+    "missing_evidence": [
+      "Fiber composition and care instructions",
+      "Price and purchase URL",
+      "Sizing and fit guidance",
+      "Shipping and returns terms",
+      "Third-party certification scope for ECO-SKINKISS",
+      "On-body and construction-detail photography"
+    ]
+  }
+}
