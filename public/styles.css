@@ -1704,6 +1704,10 @@ body {
   box-shadow: none;
 }
 
+.prompt-field textarea.is-example {
+  color: #92979f;
+}
+
 .asset-field {
   padding: 9px 3px 16px;
   border: 0;

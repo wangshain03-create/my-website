@@ -12,7 +12,9 @@ const state = {
   previewDevice: "desktop",
   pageTemplate: "template1",
   assetData: new Map(),
-  sourceInputPristine: true
+  sourceInputPristine: true,
+  exampleSourceActive: false,
+  exampleSourceText: ""
 };
 
 const elements = {
@@ -182,6 +184,31 @@ function syncFormFromBrief() {
   elements.evidence.value = product.facts.join("\n");
 }
 
+function setExampleSourceActive(active) {
+  state.exampleSourceActive = active;
+  state.exampleSourceText = active ? elements.evidence.value : "";
+  elements.evidence.classList.toggle("is-example", active);
+}
+
+function isExampleBrief(brief) {
+  return brief?.product?.name === state.sampleBrief?.product?.name
+    && JSON.stringify(brief?.product?.facts || []) === JSON.stringify(state.sampleBrief?.product?.facts || []);
+}
+
+function insertedSourceText(value, baseline) {
+  let prefix = 0;
+  while (prefix < value.length && prefix < baseline.length && value[prefix] === baseline[prefix]) prefix += 1;
+
+  let suffix = 0;
+  while (
+    suffix < value.length - prefix
+    && suffix < baseline.length - prefix
+    && value[value.length - 1 - suffix] === baseline[baseline.length - 1 - suffix]
+  ) suffix += 1;
+
+  return value.slice(prefix, value.length - suffix);
+}
+
 function syncBriefFromForm() {
   const { campaign, product } = state.brief;
   product.name = elements.productName.value.trim() || null;
@@ -279,12 +306,7 @@ function syncBriefFromBuilder() {
 function renderAssets() {
   elements.assetRow.querySelectorAll(".asset-thumb").forEach((item) => item.remove());
   const uploadLabel = elements.assetRow.querySelector(".asset-upload");
-  const assets = [
-    ...state.brief.product.assets
-      .map((asset, index) => ({ ...asset, source: "brief", index, dataUrl: asset.path }))
-      .filter((asset) => asset.origin !== "product-link" && !asset.path?.startsWith("/api/product-image?")),
-    ...state.uploadedAssets.map((asset, index) => ({ ...asset, source: "upload", index }))
-  ];
+  const assets = state.uploadedAssets.map((asset, index) => ({ ...asset, source: "upload", index }));
 
   assets.forEach((asset) => {
     const figure = document.createElement("figure");
@@ -311,16 +333,8 @@ function renderAssets() {
     removeButton.setAttribute("aria-label", `移除 ${asset.subject}`);
     removeButton.textContent = "×";
     removeButton.addEventListener("click", () => {
-      if (asset.source === "brief") {
-        const [removed] = state.brief.product.assets.splice(asset.index, 1);
-        state.brief.visual_direction.supporting_assets = state.brief.visual_direction.supporting_assets.filter((item) => item !== removed.path);
-        if (state.brief.visual_direction.hero_asset === removed.path) {
-          state.brief.visual_direction.hero_asset = state.brief.product.assets[0]?.path || null;
-        }
-      } else {
-        if (asset.previewUrl?.startsWith("blob:")) URL.revokeObjectURL(asset.previewUrl);
-        state.uploadedAssets.splice(asset.index, 1);
-      }
+      if (asset.previewUrl?.startsWith("blob:")) URL.revokeObjectURL(asset.previewUrl);
+      state.uploadedAssets.splice(asset.index, 1);
       saveBrief();
       renderAssets();
       renderPublishChecks();
@@ -415,11 +429,9 @@ function createEmptyBrief() {
   return brief;
 }
 
-function beginNewSourceInput(activeField = null) {
+function beginNewSourceInput(evidenceValue = null) {
   if (!state.sourceInputPristine) return;
-  const evidenceValue = activeField === elements.evidence
-    ? activeField.value
-    : elements.evidence.value;
+  const nextEvidence = evidenceValue ?? (state.exampleSourceActive ? "" : elements.evidence.value);
   state.brief = createEmptyBrief();
   state.uploadedAssets.forEach((asset) => {
     if (asset.previewUrl?.startsWith("blob:")) URL.revokeObjectURL(asset.previewUrl);
@@ -428,8 +440,9 @@ function beginNewSourceInput(activeField = null) {
   state.assetData.clear();
   syncFormFromBrief();
   elements.productUrl.value = "";
-  elements.evidence.value = evidenceValue;
+  elements.evidence.value = nextEvidence;
   state.sourceInputPristine = false;
+  setExampleSourceActive(false);
   renderBrief();
   syncBuilderFields();
   saveBrief();
@@ -1314,7 +1327,16 @@ function bindEvents() {
   });
 
   elements.productForm.addEventListener("submit", handleAnalyze);
-  elements.evidence.addEventListener("input", () => beginNewSourceInput(elements.evidence));
+  elements.evidence.addEventListener("beforeinput", () => {
+    if (state.exampleSourceActive) beginNewSourceInput("");
+  });
+  elements.evidence.addEventListener("input", () => {
+    if (state.exampleSourceActive) {
+      beginNewSourceInput(insertedSourceText(elements.evidence.value, state.exampleSourceText));
+      return;
+    }
+    beginNewSourceInput(elements.evidence.value);
+  });
   elements.continueButton.addEventListener("click", () => showStage(2));
   elements.backButton.addEventListener("click", () => showStage(1));
 
@@ -1443,6 +1465,7 @@ function bindEvents() {
     state.sourceInputPristine = true;
     saveBrief();
     syncFormFromBrief();
+    setExampleSourceActive(true);
     renderBrief();
     syncBuilderFields();
     renderPreview();
@@ -1477,6 +1500,7 @@ async function initialize() {
       : "示例模式 · AI 未连接";
 
     syncFormFromBrief();
+    setExampleSourceActive(!saved || isExampleBrief(state.brief));
     renderBrief();
     syncBuilderFields();
     syncTemplateControls();
